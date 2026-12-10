@@ -791,7 +791,7 @@ var FunctionalityFacade = class {
   }
 };
 
-// ../../node_modules/.pnpm/p-queue@10.0.0/node_modules/p-queue/dist/lower-bound.js
+// ../../node_modules/p-queue/dist/lower-bound.js
 function lowerBound(array, value, comparator) {
   let first = 0;
   let count = array.length;
@@ -808,7 +808,7 @@ function lowerBound(array, value, comparator) {
   return first;
 }
 
-// ../../node_modules/.pnpm/p-queue@10.0.0/node_modules/p-queue/dist/priority-queue.js
+// ../../node_modules/p-queue/dist/priority-queue.js
 var compactionThreshold = 100;
 var PriorityQueue = class {
   // The slots before `#head` are `undefined`.
@@ -903,7 +903,7 @@ var PriorityQueue = class {
   }
 };
 
-// ../../node_modules/.pnpm/p-queue@10.0.0/node_modules/p-queue/dist/index.js
+// ../../node_modules/p-queue/dist/index.js
 var maximumTimerDelay = 2147483647;
 var asyncHooks = globalThis.process?.getBuiltinModule?.("node:async_hooks");
 var bindAsyncContext = (function_) => {

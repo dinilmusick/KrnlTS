@@ -45,7 +45,7 @@ jobs:
       - name: Update npm CLI for OIDC Trusted Publishing
         run: npm install --global npm@latest
 
-      - name: Set up pnpm
+      - name: Set up Bun
         uses: pnpm/action-setup@v4
 
       - name: Sync published upstream dependencies
@@ -79,23 +79,23 @@ jobs:
 
       - name: Refresh lockfile after upstream dependency changes
         if: github.event_name == 'schedule' && steps.updates.outputs.changed == 'true'
-        run: pnpm install --lockfile-only --no-frozen-lockfile
+        run: bun install --lockfile-only
 
       - name: Install dependencies
         if: github.event_name != 'schedule' || steps.updates.outputs.changed == 'true'
-        run: pnpm install --frozen-lockfile
+        run: bun install --frozen-lockfile
 
       - name: Build
         if: github.event_name != 'schedule' || steps.updates.outputs.changed == 'true'
-        run: pnpm run build
+        run: bun run build
 
       - name: Typecheck
         if: github.event_name != 'schedule' || steps.updates.outputs.changed == 'true'
-        run: pnpm run typecheck
+        run: bun run typecheck
 
       - name: Test
         if: github.event_name != 'schedule' || steps.updates.outputs.changed == 'true'
-        run: pnpm run test
+        run: bun run test
 
       - name: Inspect package contents
         if: github.event_name != 'schedule' || steps.updates.outputs.changed == 'true'
