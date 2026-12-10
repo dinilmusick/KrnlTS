@@ -10,22 +10,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
+      - uses: oven-sh/setup-bun@v2
         with:
-          version: 10.33.0
+          bun-version: 1.2.15
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm run build
-      - run: pnpm run test:public-exports
-      - run: pnpm run test:portable-closure
-      - run: pnpm run test:package-artifact
-      - run: pnpm --filter @ultrst-armada/krnl-cli exec esbuild ../core/src/fetch.ts --bundle --platform=browser --format=esm --target=es2022  --outfile=/tmp/krnl-fetch-worker.mjs
-      - run: pnpm run test:published
-      - run: pnpm run boundary
-      - run: pnpm run boundary:relative
+      - run: bun install --frozen-lockfile
+      - run: bun run build
+      - run: bun run test:public-exports
+      - run: bun run test:portable-closure
+      - run: bun run test:package-artifact
+      - run: bunx esbuild packages/core/src/fetch.ts --bundle --platform=browser --format=esm --target=es2022  --outfile=/tmp/krnl-fetch-worker.mjs
+      - run: bun run test:published
+      - run: bun run boundary
+      - run: bun run boundary:relative
       - if: always()
         uses: actions/upload-artifact@v4
         with:
