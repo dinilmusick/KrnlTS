@@ -22,7 +22,7 @@ jobs:
       - run: bun run test:portable-closure
       - run: bun run test:public-exports
       - run: bun run test:package-artifact
-      - run: bun --filter @ultrst-armada/krnl-cli esbuild ../core/src/fetch.ts --bundle --platform=browser --format=esm --target=es2022  --outfile=/tmp/krnl-fetch-worker.mjs
+      - run: bunx esbuild packages/core/src/fetch.ts --bundle --platform=browser --format=esm --target=es2022  --outfile=/tmp/krnl-fetch-worker.mjs
       - run: bun --filter @ultrst-armada/krnl-cli typecheck
       - run: bun --filter @ultrst-armada/krnl-cli test
       - run: bun --filter @ultrst-armada/krnl-core typecheck
