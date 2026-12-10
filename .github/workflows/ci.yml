@@ -27,4 +27,4 @@ jobs:
       - run: bun --filter @ultrst-armada/krnl-cli test
       - run: bun --filter @ultrst-armada/krnl-core typecheck
       - run: bun --filter @ultrst-armada/krnl-core test
-      - run: bun --filter @ultrst-armada/krnl-core vitest run src/__tests__/frontend-linkage.test.ts
+      - run: cd packages/core && bunx vitest run src/__tests__/frontend-linkage.test.ts
